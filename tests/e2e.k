@@ -16,5 +16,21 @@ fn main() {
 
     // Non-strict mode renders empty
     assert(template_jinja::evaluate_block("Hello {{ missing }}", ctx, false, 128, res) == 0 && res.output[..] == "Hello ");
+
+    // Quote escaping, false-if skipping, unclosed/unbalanced tags, step budget & diagnostics
+    assert(!template_jinja::set_var(ctx, "", "x"));
+    assert(template_jinja::set_var(ctx, "q", "a\"b"));
+    assert(template_jinja::set_var(ctx, "off", "0"));
+    assert(template_jinja::evaluate_block("{% if off %}{{ user }}{% endif %}{{ q }}", ctx, true, 128, res) == 0 && res.output[..] == "a&quot;b");
+    var big: u8[>..] = [];
+    for i in 130 { big.push(97); }
+    assert(template_jinja::evaluate_block(big[..], ctx, true, 255, res) == 3);
+    assert(template_jinja::evaluate_block("{{ unclosed", ctx, true, 128, res) == 1);
+    assert(template_jinja::evaluate_block("{% unclosed", ctx, true, 128, res) == 1);
+    assert(template_jinja::evaluate_block("{% if show %}{% if show %}{% endif %}", ctx, true, 128, res) == 4);
+    assert(template_jinja::evaluate_block("{% endif %}", ctx, true, 128, res) == 4);
+    assert(template_jinja::evaluate_block("{% if show %}hi", ctx, true, 128, res) == 4);
+    assert(template_jinja::jinja_diagnostic(3) == "budget_exceeded");
+    assert(template_jinja::jinja_diagnostic(4) == "unbalanced_if_block");
     print("E2E OK");
 }
