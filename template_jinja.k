@@ -1,7 +1,7 @@
 namespace template_jinja;
 
 import std;
-import .internal.core;
+import .internal.template_jinja_core;
 
 struct VarEntry {
     key: u8[..31] = "",
@@ -71,7 +71,7 @@ fn evaluate_block(tpl: const u8[:], ctx: Context&, strict: bool, max_out: i64, o
             if !found && strict {
                 return 2;
             }
-            core::append_html_escaped(buf, val);
+            template_jinja_core::append_html_escaped(buf, val);
             if buf.len > max_out || buf.len > 255 {
                 return 3;
             }

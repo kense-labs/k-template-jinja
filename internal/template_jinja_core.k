@@ -1,4 +1,4 @@
-namespace core;
+namespace template_jinja_core;
 
 import std;
 
