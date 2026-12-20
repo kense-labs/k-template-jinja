@@ -1,0 +1,8 @@
+{
+  "scope": "Jinja 风格表达式模板求值，支持 {{ var }} 插值、HTML 自动转义、{% if var %}...{% endif %} 条件块与步骤/输出预算控制。",
+  "domain": "覆盖变量插值、缺失变量、条件块真/假、未闭合标签与输出预算超限共 32 组样本。",
+  "mutant": [
+    "if !found && strict {",
+    "if !found && strict && false {"
+  ]
+}
