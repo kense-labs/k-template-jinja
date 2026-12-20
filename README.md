@@ -1,6 +1,6 @@
 # k-template-jinja
 
-K0364 · 表达式模板 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0364 · 表达式模板 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Jinja 风格表达式模板求值，支持 {{ var }} 插值、HTML 自动转义、{% if var %}...{% endif %} 条件块与步骤/输出预算控制。
 
@@ -11,7 +11,7 @@ Jinja 风格表达式模板求值，支持 {{ var }} 插值、HTML 自动转义�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import template_jinja;`：
 
 ```sh
-k add kense-labs/k-template-jinja --version "^0.1.0"
+k add kense-labs/k-template-jinja --version "^0.1.1"
 k lock
 k audit
 ```
