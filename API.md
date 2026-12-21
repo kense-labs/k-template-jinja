@@ -3,8 +3,13 @@
 建议导入名为 `template_jinja`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-evaluate_block(input, options) -> Result
-jinja_diagnostic(error) -> Diagnostic
+set_var(ctx: Context&, k: const u8[:], v: const u8[:]) -> bool
+lookup_var(ctx: Context&, k: const u8[:]) -> const u8[:], bool
+has_var(ctx: Context&, k: const u8[:]) -> bool
+clear_context(ctx: Context&)
+validate_template(tpl: const u8[:]) -> i64
+evaluate_block(tpl: const u8[:], ctx: Context&, strict: bool, max_out: i64, out: RenderResult&) -> i64
+jinja_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

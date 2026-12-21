@@ -8,7 +8,7 @@
 
 ## 功能简介
 
-Jinja 风格表达式模板求值，支持 {{ var }} 插值、HTML 自动转义、{% if var %}...{% endif %} 条件块与步骤/输出预算控制。
+Jinja 风格表达式模板引擎，支持 `{{ var }}` 插值与过滤器（`upper`、`lower`、`trim`、`safe`）、HTML 自动转义、`{# ... #}` 注释、`{% if var %}...{% else %}...{% endif %}` 条件块，并提供 `validate_template`、`has_var`、`clear_context` 与步骤/输出预算控制。
 
 ## 架构设计
 

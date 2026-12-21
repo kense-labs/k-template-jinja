@@ -32,5 +32,15 @@ fn main() {
     assert(template_jinja::evaluate_block("{% if show %}hi", ctx, true, 128, res) == 4);
     assert(template_jinja::jinja_diagnostic(3) == "budget_exceeded");
     assert(template_jinja::jinja_diagnostic(4) == "unbalanced_if_block");
+
+    // Else branch, comments, filters, has_var, validate_template, clear_context
+    assert(template_jinja::has_var(ctx, "user") && !template_jinja::has_var(ctx, "nope"));
+    assert(template_jinja::evaluate_block("{# comment #}{% if off %}A{% else %}{{ user | upper }}{% endif %}", ctx, true, 128, res) == 0);
+    assert(res.output[..] == "&lt;ROY&gt;");
+    assert(template_jinja::evaluate_block("{{ user | safe }}", ctx, true, 128, res) == 0 && res.output[..] == "<Roy>");
+    assert(template_jinja::validate_template("{% if a %}1{% else %}2{% endif %}{# c #}") == 0);
+    assert(template_jinja::validate_template("{% else %}") == 4);
+    template_jinja::clear_context(ctx);
+    assert(!template_jinja::has_var(ctx, "user"));
     print("E2E OK");
 }

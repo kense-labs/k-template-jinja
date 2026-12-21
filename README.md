@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 ## Overview
 
-Jinja 风格表达式模板求值，支持 {{ var }} 插值、HTML 自动转义、{% if var %}...{% endif %} 条件块与步骤/输出预算控制。
+Jinja-style expression template engine supporting `{{ var }}` interpolation with filters (`upper`, `lower`, `trim`, `safe`), HTML auto-escaping, `{# ... #}` comments, `{% if var %}...{% else %}...{% endif %}` blocks, `validate_template`, `has_var`, `clear_context`, and step/output budget controls.
 
 ## Architecture
 

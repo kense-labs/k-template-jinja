@@ -37,4 +37,11 @@ fn main() {
             }
         }
     }
+    var ctx2 = template_jinja::Context { .. };
+    assert(template_jinja::set_var(ctx2, "u", "ab"));
+    var r2 = template_jinja::RenderResult { .. };
+    let rc2 = template_jinja::evaluate_block("{# c #}{% if nope %}x{% else %}{{ u | upper }}{% endif %}", ctx2, true, 64, r2);
+    let v_ok = template_jinja::validate_template("{% if a %}1{% else %}2{% endif %}") == 0 && template_jinja::has_var(ctx2, "u");
+    template_jinja::clear_context(ctx2);
+    law(idx, true, rc2 == 0, r2.output[..] == "AB" && v_ok && !template_jinja::has_var(ctx2, "u"));
 }

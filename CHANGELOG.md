@@ -2,6 +2,16 @@
 
 All notable changes to `k-template-jinja` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Support for `{% else %}`, `{# ... #}` comments, and `upper`/`lower`/`trim`/`safe` filters in `evaluate_block`.
+- Added `clear_context`, `has_var`, and `validate_template`.
+- In-place variable update in `set_var` when a key already exists.
+
+### Changed
+- Replaced heap output buffer with stack-allocated `u8[..255]` and direct delimiter scanning in `evaluate_block`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification
