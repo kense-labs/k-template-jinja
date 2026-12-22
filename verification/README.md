@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `0830ad2f39d5decd7114eabf8e3dbb86e0060ac5`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `b35cd6df6e026aa57e30400eed25b40d9df8b946`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为Jinja 风格表达式模板求值，支持 {{ var }} 插值、HTML 自动转义、{% if var %}...{% endif %} 条件块与步骤/输出预算控制。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 11 个，为假的有 21 个。
+- [独立判据及枚举](model.k) 生成 33 个观察值，期望为真的有 12 个，为假的有 21 个。
 - 输入边界为覆盖变量插值、缺失变量、条件块真/假、未闭合标签与输出预算超限共 32 组样本。
-- 契约文件 SHA-256 为 `b23b6cc49fab01f6206488cbf7b0e7bc4d7b8f0f81d79abe8ab6491f438009bd`。
+- 契约文件 SHA-256 为 `f0024033a18774b88009a1aabe68902121dd923a2f6595b253ad1187b6f3626f`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
-VERDICT: PASS
 states: 65 generated, 33 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=32 Evaluate=32
+VERDICT: PASS
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
 ```
 
